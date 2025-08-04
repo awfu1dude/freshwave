@@ -1,0 +1,145 @@
+.titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: var(--titlebar-height);
+    app-region: drag;
+}
+
+.titlebar .title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-primary);
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.titlebar .title .logo {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: url('/images/freshwave_inverse.png') no-repeat center;
+    background-size: contain;
+}
+
+.titlebar .title .menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    app-region: none;
+}
+
+.menu .menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+}
+
+.menu .menu-item .btn {
+    padding: 2px 5px;
+    font-weight: 400;
+    width: fit-content;
+    height: fit-content;
+    border-radius: 5px;
+    color: var(--color-primary-500);
+    border: 2px solid transparent;
+    transition: all .1s;
+}
+
+
+.menu .menu-item .btn:hover {
+    background: var(--color-primary-100);
+}
+
+.menu .menu-item .btn:active {
+    border: 2px solid var(--color-primary-500);
+}
+
+.menu .menu-item .context-menu {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    display: none;
+    flex-direction: column;
+    margin-top: 5px;
+    padding: 5px;
+    width: 200px;
+    gap: 5px;
+    background: var(--color-background);
+    border: 2px solid var(--color-primary-100);
+    border-radius: 10px;
+    z-index: 10;
+}
+
+.menu .menu-item .context-menu.show {
+    display: flex;
+}
+
+.menu .menu-item .context-menu .context-menu-item {
+    color: var(--color-primary-500);
+    padding: 3px 10px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    transition: all .1s;
+}
+
+.menu .menu-item .context-menu .context-menu-item:hover {
+    background: var(--color-primary-100);
+}
+
+.menu .menu-item .context-menu .context-menu-item:active {
+    background: var(--color-primary-100);
+    border: 2px solid var(--color-primary-500);
+}
+
+.menu .menu-item .context-menu .context-menu-item .icon {}
+
+.titlebar .btns {
+    display: flex;
+    align-items: center;
+    app-region: none;
+}
+
+.titlebar .btn {
+    width: 50px;
+    height: var(--titlebar-height);
+}
+
+.titlebar .btn:hover {
+    background: var(--color-primary-100);
+}
+
+.titlebar .btn:last-child:hover {
+    background: var(--color-accent);
+}
+
+.titlebar .btn:hover .icon {
+    background: var(--color-primary);
+}
+
+.titlebar .btn .icon {
+    width: 100%;
+    height: var(--titlebar-height);
+    transform: scale(.7);
+}
+
+.btn.minimize .icon {
+    background: var(--color-primary-500);
+    mask: url('/icons/minimize.svg') no-repeat center;
+}
+
+.btn.maximize .icon {
+    transform: scale(.6);
+    background: var(--color-primary-500);
+    mask: url('/icons/maximize.svg') no-repeat center;
+}
+
+.btn.close .icon {
+    transform: scale(.8);
+    background: var(--color-primary-500);
+    mask: url('/icons/close.svg') no-repeat center;
+}

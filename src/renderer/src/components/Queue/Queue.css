@@ -1,0 +1,74 @@
+.queue {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - var(--player-height) - var(--titlebar-height));
+    overflow: hidden;
+}
+
+.queue-header {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 40px 40px 1fr 1fr 1fr 80px 1fr 100px 90px 100px;
+    background: var(--color-background);
+    color: var(--color-primary);
+    font-weight: 700;
+    padding: 8px 0;
+    padding-right: 14px;
+}
+
+.queue-header>div {
+    padding: 0 10px;
+}
+
+.queue-body {
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    gap: 3px;
+}
+
+.queue-body .queue-item {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 40px 40px 1fr 1fr 1fr 80px 1fr 100px 90px 100px;
+    padding: 5px 0;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: all .1s;
+}
+
+.queue-body .queue-item.current {
+    background: var(--color-primary-200);
+}
+
+.queue-body .queue-item:not(.current):hover {
+    background: var(--color-primary-100);
+}
+
+.queue-body .queue-item>div {
+    padding: 0 10px;
+    color: var(--color-primary-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.queue-body .queue-item.current>div {
+    color: var(--color-primary);
+}
+
+.queue-item .artwork {
+    padding: 0px !important;
+    margin: 0 10px;
+    width: calc(100% - 10px);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.queue-item .artwork img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
